@@ -1,0 +1,73 @@
+{% extends "donation/base.html" %}
+
+{% block content %}
+
+<h1>Donation History</h1>
+
+<p>
+    Donor ID:
+    <strong>{{ donor_id }}</strong>
+</p>
+
+
+{% if error %}
+
+<div class="card">
+    <strong>{{ error }}</strong>
+</div>
+
+{% endif %}
+
+
+{% if history %}
+
+<table>
+
+    <thead>
+
+        <tr>
+            <th>Donation ID</th>
+            <th>Date</th>
+            <th>Units</th>
+            <th>Hospital</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for donation in history %}
+
+        <tr>
+
+            <td>{{ donation.donation_id }}</td>
+
+            <td>{{ donation.date }}</td>
+
+            <td>{{ donation.units }}</td>
+
+            <td>{{ donation.hospital }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% else %}
+
+<div class="card">
+
+    <h3>No donation history</h3>
+
+    <p>
+        No previous donations were found for this donor.
+    </p>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

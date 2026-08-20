@@ -1,0 +1,154 @@
+{% extends "donation/base.html" %}
+
+{% block content %}
+
+<h1>Find Available Donors</h1>
+
+<div class="card">
+
+    <form method="get">
+
+        <label>
+            Blood Group
+        </label>
+
+        <select name="blood_group">
+
+            <option value="">All Blood Groups</option>
+
+            {% for group in "A+A-B+B-AB+AB-O+O-"|make_list %}
+
+            {% endfor %}
+
+            <option value="A+" {% if blood_group == "A+" %}selected{% endif %}>
+                A+
+            </option>
+
+            <option value="A-" {% if blood_group == "A-" %}selected{% endif %}>
+                A-
+            </option>
+
+            <option value="B+" {% if blood_group == "B+" %}selected{% endif %}>
+                B+
+            </option>
+
+            <option value="B-" {% if blood_group == "B-" %}selected{% endif %}>
+                B-
+            </option>
+
+            <option value="AB+" {% if blood_group == "AB+" %}selected{% endif %}>
+                AB+
+            </option>
+
+            <option value="AB-" {% if blood_group == "AB-" %}selected{% endif %}>
+                AB-
+            </option>
+
+            <option value="O+" {% if blood_group == "O+" %}selected{% endif %}>
+                O+
+            </option>
+
+            <option value="O-" {% if blood_group == "O-" %}selected{% endif %}>
+                O-
+            </option>
+
+        </select>
+
+
+        <label>
+            City
+        </label>
+
+        <input
+            type="text"
+            name="city"
+            placeholder="Enter city"
+            value="{{ city }}"
+        >
+
+
+        <button type="submit">
+            Search Donors
+        </button>
+
+    </form>
+
+</div>
+
+
+{% if error %}
+
+<div class="card">
+    <strong>{{ error }}</strong>
+</div>
+
+{% endif %}
+
+
+{% if donors %}
+
+<h2>Available Donors</h2>
+
+<table>
+
+    <thead>
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Blood Group</th>
+            <th>City</th>
+            <th>History</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for donor in donors %}
+
+        <tr>
+
+            <td>{{ donor.id }}</td>
+
+            <td>{{ donor.name }}</td>
+
+            <td>{{ donor.age }}</td>
+
+            <td>{{ donor.gender }}</td>
+
+            <td>{{ donor.blood_group }}</td>
+
+            <td>{{ donor.city }}</td>
+
+            <td>
+                <a href="/donors/{{ donor.id }}/history/">
+                    View History
+                </a>
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% else %}
+
+<div class="card">
+
+    <h3>No donors found</h3>
+
+    <p>
+        Try another blood group or city.
+    </p>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "donation/base.html" %}
+
+{% block content %}
+
+<h1>Matching Donors</h1>
+
+<p>
+    Blood Request:
+    <strong>{{ request_id }}</strong>
+</p>
+
+{% if error %}
+
+<div class="card">
+    <strong>{{ error }}</strong>
+</div>
+
+{% endif %}
+
+
+{% if matches %}
+
+<table>
+
+    <thead>
+        <tr>
+            <th>Donor ID</th>
+            <th>Donor</th>
+            <th>Blood Group</th>
+            <th>City</th>
+            <th>Hospital</th>
+            <th>Urgency</th>
+            <th>History</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for match in matches %}
+
+        <tr>
+
+            <td>{{ match.donor_id }}</td>
+
+            <td>{{ match.donor }}</td>
+
+            <td>{{ match.blood_group }}</td>
+
+            <td>{{ match.city }}</td>
+
+            <td>{{ match.hospital }}</td>
+
+            <td>
+                <strong>{{ match.urgency }}</strong>
+            </td>
+
+            <td>
+                <a
+                    href="/donors/{{ match.donor_id }}/history/"
+                >
+                    View History
+                </a>
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% else %}
+
+<div class="card">
+
+    <h3>No matching donors found</h3>
+
+    <p>
+        There are currently no available donors matching
+        this blood request.
+    </p>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

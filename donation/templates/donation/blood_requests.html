@@ -1,0 +1,85 @@
+{% extends "donation/base.html" %}
+
+{% block content %}
+
+<h1>Blood Requests</h1>
+
+<p>
+    View open blood requests and find available donors
+    using graph relationships.
+</p>
+
+{% if error %}
+
+<div class="card">
+    <strong>{{ error }}</strong>
+</div>
+
+{% endif %}
+
+
+{% if requests %}
+
+<table>
+
+    <thead>
+        <tr>
+            <th>Request ID</th>
+            <th>Patient</th>
+            <th>Blood Group</th>
+            <th>Hospital</th>
+            <th>Urgency</th>
+            <th>Units</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for request in requests %}
+
+        <tr>
+
+            <td>{{ request.request_id }}</td>
+
+            <td>{{ request.patient }}</td>
+
+            <td>{{ request.blood_group }}</td>
+
+            <td>{{ request.hospital }}</td>
+
+            <td>
+                <strong>{{ request.urgency }}</strong>
+            </td>
+
+            <td>{{ request.units_required }}</td>
+
+            <td>{{ request.status }}</td>
+
+            <td>
+                <a
+                    href="/requests/{{ request.request_id }}/matches/"
+                >
+                    Find Donors
+                </a>
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% else %}
+
+<div class="card">
+    <h3>No open blood requests</h3>
+    <p>There are currently no open requests.</p>
+</div>
+
+{% endif %}
+
+{% endblock %}
