@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-zjvp4jn#$*qp!^0ej!gs1us8@&*ntp2j%y0lxb#p*g9cdm_+vw
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["bloodgraph-django-8261.onrender.com"]
 
 
 # Application definition
